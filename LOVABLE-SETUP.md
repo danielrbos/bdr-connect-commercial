@@ -1,50 +1,28 @@
 # Lovable setup — BDR Connect Commercial
 
-## Step 1 — GitHub (one time)
+Source code: [github.com/danielrbos/bdr-connect-commercial](https://github.com/danielrbos/bdr-connect-commercial)
 
-1. Create an **empty** repo: [github.com/new?name=bdr-connect-commercial](https://github.com/new?name=bdr-connect-commercial&description=BDR+Connect+Portal+commercial+fleet+dashboard)
-   - **Do not** add README, .gitignore, or license.
-2. In PowerShell:
+Lovable cannot import an existing GitHub repo directly. Use this 3-step flow:
+
+## 1. Create the Lovable project
+
+Open [this Build-with-URL link](https://lovable.dev/?autosubmit=true#prompt=Create%20project%20named%20BDR%20Connect%20Commercial.%20Dark%20navy%20INSTALLERHUB-style%20commercial%20fleet%20dashboard.%20React%20Vite%20TypeScript%20Tailwind.%20Routes%20under%20%2Fcommercial.) and sign in if prompted.
+
+## 2. Connect GitHub (in Lovable)
+
+In the project editor: **GitHub icon (top right)** → **Connect project** → choose `danielrbos` → **Transfer anyway**.
+
+Lovable creates a new repo (e.g. `danielrbos/some-name`). Copy that repo URL.
+
+## 3. Sync this codebase into Lovable
 
 ```powershell
 cd "c:\Users\Daniel Bos\OneDrive - McKinsey & Company\Documents\22. Cursor\Connected Services\commercial-portal"
-.\push-to-github.ps1
+.\sync-to-lovable.ps1 -LovableRepoUrl "https://github.com/danielrbos/YOUR-LOVABLE-REPO.git"
 ```
 
-Repo URL: `https://github.com/danielrbos/bdr-connect-commercial`
+Refresh the Lovable editor — your full dashboard appears. No publish required.
 
-## Step 2 — Lovable project
+## Optional: Lovable MCP in Cursor
 
-Lovable cannot import an existing GitHub repo directly. Use this workaround (same as other McKinsey demos):
-
-### A. Start from Lovable (recommended)
-
-1. Go to [lovable.dev](https://lovable.dev) → **New project** → pick any React/Vite starter.
-2. **Settings → Git → Connect GitHub** → authorize **Lovable** on `danielrbos`.
-3. **Connect project** → Lovable creates a repo (e.g. `danielrbos/lovable-xyz`).
-4. Clone that Lovable repo locally, **replace all files** with this `commercial-portal` folder (keep `.git`), then:
-
-```powershell
-git add .
-git commit -m "Replace with BDR Connect Portal commercial dashboard"
-git push origin main
-```
-
-5. Lovable syncs from GitHub; open the project preview.
-
-### B. Build with URL (quick seed)
-
-Open this link to seed a matching project in Lovable, then connect GitHub and replace with this repo as in step A.4:
-
-https://lovable.dev/?autosubmit=true#prompt=Create%20a%20dark%20navy%20BDR%20Connect%20Portal%20commercial%20fleet%20dashboard%20(INSTALLERHUB%20style)%20with%20React%2C%20Vite%2C%20Tailwind.%20Top%20bar%20CONNECT%20PORTAL%2C%204-step%20stepper%20(Overview%2FSites%2FMonitoring%2FOperations)%2C%20stat%20pills%2C%20action%20cards%2C%20portfolio%20map%2C%20alarms%20grid%2C%20AI%20assistant%20widget.%20Routes%20under%20%2Fcommercial.
-
-## Step 3 — Share preview
-
-After Lovable sync: use **Share → Publish** in Lovable for the live URL (hosted on Lovable, not GitHub Pages).
-
-## What is already in this repo
-
-- INSTALLERHUB-style dark UI (`#0b111b`, blue accent)
-- Fleet data (Benelux sites, assets, alarms)
-- Pages: Dashboard, Sites, Site detail, Alarms, Diagnostics
-- `lovable-tagger` + port 8080 for Lovable dev
+`.cursor/mcp.json` is configured. Reload Cursor → authenticate Lovable MCP → ask the agent to create or manage the project from chat.
